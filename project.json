@@ -1,0 +1,14 @@
+{
+  "number": 23,
+  "name": "AgentReplayDebugger",
+  "short": "Frozen trajectory replay",
+  "summary": "Inspect recorded tool results with input/output fingerprint checks and changed-snapshot rejection.",
+  "profile": "core",
+  "timeout": 600,
+  "scope": "Recorded authored tool responses replayed offline; no new LLM reasoning, provider calls or signatures. Hashes detect consistency, not authenticity.",
+  "skills": [
+    "Python",
+    "Data Processing",
+    "Software Testing"
+  ]
+}

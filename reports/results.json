@@ -1,0 +1,58 @@
+{
+  "project": "AgentReplayDebugger",
+  "number": 23,
+  "status": "local_run_passed",
+  "timestamp_utc": "2026-11-20T04:29:00Z",
+  "duration_seconds": 0.15733075141906738,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "common.py": "6824312bac56d81a071760617f624272948f76fcae8190f8168a8911c8f7e8b0",
+    "experiment.py": "0433cd586bc6dc75058f365bb3c2e6e0bedd952ba8af743f649b8bd1667a2c75",
+    "run.py": "f59c8f7399ab614d89f8a565b96f60875e75284d439fe5a38bd6837c730dfdbf"
+  },
+  "result": {
+    "trace": [
+      {
+        "input_id": "a",
+        "input_sha256": "18c1440493bb194b5444a369ac4a0c8c1a0be084b18bfbeb6f3730976c594f2c",
+        "output": {
+          "id": "a",
+          "status": "recorded fixture response"
+        },
+        "output_sha256": "cd577be67ba832f733d07563354559a527f9f6ca7172a8ed7c97b1844759e778"
+      },
+      {
+        "input_id": "b",
+        "input_sha256": "14dd819ae0b911bc79156d4a4f9631b1558fad52acada86bb523bece16cf6dcc",
+        "output": {
+          "id": "b",
+          "status": "recorded fixture response"
+        },
+        "output_sha256": "676c5124b52d1d662a29389c97ae507992ebd13f6d61486327f56be0bf803d62"
+      }
+    ],
+    "replayed_outputs": [
+      {
+        "id": "a",
+        "status": "recorded fixture response"
+      },
+      {
+        "id": "b",
+        "status": "recorded fixture response"
+      }
+    ],
+    "changed_snapshot_blocked": true,
+    "checks": [
+      "Deterministic snapshot replay",
+      "Changed input refused"
+    ],
+    "scope": "Recorded authored tool responses replayed offline; no new LLM reasoning, provider calls or signatures. Hashes detect consistency, not authenticity."
+  },
+  "models_used": [],
+  "publication_note": "Local fixture checks passed, not independent validation or user approval. Review this run before publishing."
+}

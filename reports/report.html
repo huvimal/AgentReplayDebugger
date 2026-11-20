@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentReplayDebugger</title><style>body{font:16px system-ui;background:#0c1524;color:#ecf4ff;max-width:1100px;margin:40px auto;padding:24px}h1{font-size:40px}p{line-height:1.6;color:#bfd0df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#14283b;border-radius:16px;padding:24px}strong{color:#58e0b8}</style><h1>AgentReplayDebugger</h1><p><strong>Measured local experiment</strong> · 2026-11-20T04:29:00Z</p><p>Recorded authored tool responses replayed offline; no new LLM reasoning, provider calls or signatures. Hashes detect consistency, not authenticity.</p><pre>{
+  &quot;trace&quot;: [
+    {
+      &quot;input_id&quot;: &quot;a&quot;,
+      &quot;input_sha256&quot;: &quot;18c1440493bb194b5444a369ac4a0c8c1a0be084b18bfbeb6f3730976c594f2c&quot;,
+      &quot;output&quot;: {
+        &quot;id&quot;: &quot;a&quot;,
+        &quot;status&quot;: &quot;recorded fixture response&quot;
+      },
+      &quot;output_sha256&quot;: &quot;cd577be67ba832f733d07563354559a527f9f6ca7172a8ed7c97b1844759e778&quot;
+    },
+    {
+      &quot;input_id&quot;: &quot;b&quot;,
+      &quot;input_sha256&quot;: &quot;14dd819ae0b911bc79156d4a4f9631b1558fad52acada86bb523bece16cf6dcc&quot;,
+      &quot;output&quot;: {
+        &quot;id&quot;: &quot;b&quot;,
+        &quot;status&quot;: &quot;recorded fixture response&quot;
+      },
+      &quot;output_sha256&quot;: &quot;676c5124b52d1d662a29389c97ae507992ebd13f6d61486327f56be0bf803d62&quot;
+    }
+  ],
+  &quot;replayed_outputs&quot;: [
+    {
+      &quot;id&quot;: &quot;a&quot;,
+      &quot;status&quot;: &quot;recorded fixture response&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b&quot;,
+      &quot;status&quot;: &quot;recorded fixture response&quot;
+    }
+  ],
+  &quot;changed_snapshot_blocked&quot;: true,
+  &quot;checks&quot;: [
+    &quot;Deterministic snapshot replay&quot;,
+    &quot;Changed input refused&quot;
+  ],
+  &quot;scope&quot;: &quot;Recorded authored tool responses replayed offline; no new LLM reasoning, provider calls or signatures. Hashes detect consistency, not authenticity.&quot;
+}</pre><p>Authored small fixtures unless explicitly stated otherwise. Inspect errors, assumptions and limitations before sharing. No automatic external actions.</p></html>
