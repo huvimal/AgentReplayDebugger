@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { cost, inspect, type Cost, type Finding, type Flag } from './engine/inspect'
 import { read, type Run, type Step } from './engine/read'
 import { texts, type Lang, type T } from './i18n'
@@ -24,7 +24,8 @@ export default function App() {
   const run = runs[pick], found = all[pick] ?? [], steps = run?.steps ?? []
   const money = useMemo(() => cost(steps, count?.of ?? guess), [steps, count])
   const go = useCallback((n: number) => setAt(Math.max(0, Math.min((run?.steps.length ?? 1) - 1, n))), [run])
-  useEffect(() => {
+  // Before the next paint, so that a key pressed right after loading is not lost.
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.target as HTMLElement).matches('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') { go(at + 1); e.preventDefault() } else if (e.key === 'ArrowLeft') { go(at - 1); e.preventDefault() } }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
