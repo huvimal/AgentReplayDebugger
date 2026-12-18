@@ -1,0 +1,69 @@
+/* A tape of one run. Pink is the agent, blue the world that answers it, plum the person. */
+:root { --ink: #3b0a20; --soft: #7a4b5f; --pink: #e0115f; --pink-soft: #f78fb3; --blue: #0f8ca0; --blue-soft: #8ad4de; --plum: #6b2a8c; --paper: #fff5f8; --line: #f0ccd9; color-scheme: light; font: 400 1rem/1.55 'Geologica Variable', sans-serif; color: var(--ink); background: #fff }
+* { box-sizing: border-box }
+body { margin: 0 }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer }
+h1, h2, p, ol, pre { margin: 0; padding: 0 }
+ol { list-style: none }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+.link { border: 0; background: none; padding: .3rem 0; text-decoration: underline; text-underline-offset: .2em }
+.solid { background: var(--pink); color: #fff; border: 0; padding: .65rem 1.3rem; font-weight: 600; border-radius: 2px }
+header, main, footer { padding: 0 clamp(1rem, 5vw, 4rem) }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem }
+h1 { font-size: clamp(1.9rem, 5vw, 3.7rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; margin: 1.7rem 0 .4rem; max-width: 20ch; text-wrap: balance }
+.lead { font-size: 1.12rem; color: var(--soft) }
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.3rem; margin: 1.4rem 0 1.8rem }
+.source p { font-size: .9rem; color: var(--soft); max-width: 60ch }
+.problem { color: #a30036; font-weight: 600; margin: -.6rem 0 1.4rem }
+.runs { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1.3rem; margin-bottom: 1.5rem }
+.runs label { display: grid; gap: .2rem; color: var(--soft); min-width: 0 }
+select { border: 1.5px solid var(--ink); border-radius: 2px; padding: .4rem .5rem; background: #fff; max-width: min(40rem, 88vw); color: var(--ink) }
+
+.tape { background: var(--paper); border-block: 2px solid var(--ink); padding: 0 clamp(1rem, 5vw, 4rem) .8rem }
+.roll { position: relative; display: flex; height: 12rem; gap: 2px; overflow-x: auto; padding-top: .9rem }
+.roll button { position: relative; flex: 1 0 .85rem; min-width: .85rem; border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: end }
+.level { display: block; background: #fbd9e4; border-top: 2px solid var(--ink); flex: none; max-height: calc(100% - 2.6rem) }
+.block { display: block; height: 2.3rem; flex: none; background: var(--c) }
+.roll button:hover .level { background: #f6bccf }
+.roll .at { z-index: 1 }
+.roll .at .block, .roll .at .level { box-shadow: inset 0 0 0 2px var(--ink) }
+.roll .at::before { content: ''; position: absolute; left: 50%; top: -.9rem; bottom: 0; border-left: 2px solid var(--ink) }
+.system { --c: #c9b3bd } .user { --c: var(--plum) } .assistant { --c: var(--pink) } .call { --c: var(--pink-soft) } .result { --c: var(--blue-soft) }
+.pin { align-self: center; width: .8rem; height: .8rem; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); position: absolute; bottom: 2.5rem; left: calc(50% - .4rem); z-index: 2 }
+.pin.serious { background: var(--ink) }
+.key { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; font-size: .88rem; margin-top: .6rem }
+.key span::before { content: ''; display: inline-block; width: .8rem; height: .8rem; background: var(--c); margin-right: .45rem; vertical-align: -.08rem }
+.key em { font-style: normal; color: var(--soft); margin-left: auto }
+
+main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 4rem); padding-top: 1.9rem; align-items: start }
+h2 { font-size: 1.2rem; font-weight: 700 }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin-bottom: .9rem }
+.where h2 { flex: 1 1 16rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; font-size: 1.45rem }
+.where p { color: var(--soft); font-variant-numeric: tabular-nums }
+.where button { border: 2px solid var(--ink); background: #fff; border-radius: 2px; width: 2.6rem; height: 2.3rem; margin-left: .4rem }
+.where button:disabled { opacity: .3; cursor: default }
+code { font: 500 1.02rem 'Roboto Mono Variable', monospace; color: var(--pink); overflow-wrap: anywhere }
+.result code { color: var(--blue) }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 32rem; overflow: auto }
+.talk { font: 400 1.15rem/1.6 'Geologica Variable', sans-serif }
+.data { font: 400 .92rem/1.65 'Roboto Mono Variable', monospace; background: var(--paper); border-left: 4px solid var(--ink); padding: .9rem 1.1rem }
+.flag { padding: .65rem 0; border-top: 2px solid var(--ink); margin-bottom: .6rem }
+.flag b { overflow-wrap: anywhere }
+.flag.serious b { color: #a30036 }
+.quiet { color: var(--soft); font-size: .92rem; margin-top: .7rem }
+aside section + section { margin-top: 2rem }
+aside ol { margin-top: .5rem }
+.spot { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .8rem; text-align: left; width: 100%; border: 0; background: none; border-bottom: 1px solid var(--line); padding: .6rem .3rem; align-items: start }
+.spot:hover, .spot.on { background: var(--paper) }
+.mark { border: 2px solid var(--ink); border-radius: 99px; text-align: center; font-size: .86rem; font-weight: 600; font-variant-numeric: tabular-nums }
+.mark.serious { background: var(--ink); color: #fff }
+.spot b { font-weight: 600 }
+small { display: block; color: var(--soft); font-size: .86rem; overflow-wrap: anywhere }
+.sum { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em }
+.prices { display: grid; gap: .5rem; margin-top: .8rem }
+.prices label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .92rem }
+.prices input { width: 5.5rem; border: 1.5px solid var(--ink); border-radius: 2px; padding: .25rem .4rem }
+footer { margin: 3rem 0 }
+footer a { color: inherit }
+@media (max-width: 52rem) { main { grid-template-columns: minmax(0, 1fr) } .key em { margin: 0 } .keys { display: none } }
