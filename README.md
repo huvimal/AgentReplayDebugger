@@ -1,51 +1,71 @@
-# AgentReplayDebugger
+# AgentReplay
 
-Inspect recorded tool results with input/output fingerprint checks and changed-snapshot rejection.
+Replay one run of an AI agent step by step, and see where it repeated itself, ran into errors or used a value that came from nowhere. Runs in the browser: logs are never uploaded.
 
-**Specific scope:** Recorded authored tool responses replayed offline; no new LLM reasoning, provider calls or signatures. Hashes detect consistency, not authenticity.
+![A run on a tape, with the suspicious steps marked](docs/demo.png)
 
-**A small personal engineering experiment, not a deployed product.** Read `experiment.py`, measured `reports/RESULTS.md` after running, and the explicit result scope before presenting this project.
+## What it does
 
-## Reproduce
+- Reads OpenAI chat, OpenAI responses and Anthropic messages, as JSON or JSON lines, one run or thousands
+- Draws the run on a tape: what each step was, and how much the model had to read before it
+- Marks eight kinds of suspicious steps and explains each
+- Estimates tokens and cost, counting that every turn reads the whole conversation again
 
-Python 3.11. Standalone installation:
+## Does it point at real trouble?
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -B run.py
-Start-Process .\reports\report.html
+I checked 1,980 published runs of GPT-4o and Claude 3.5 Sonnet on [tau-bench](https://github.com/sierra-research/tau-bench), where an agent serves a shop or an airline and the final database shows whether it succeeded.
+
+| Check | Runs flagged | Failed when flagged | Failed otherwise |
+| --- | ---: | ---: | ---: |
+| The same call again after an error | 27 | **81%** | 40% |
+| A value with no known origin in a call | 69 | **67%** | 39% |
+| An empty answer | 370 | **57%** | 36% |
+| The same successful call again | 101 | **52%** | 40% |
+| A tool answered with an error | 628 | 43% | 39% |
+
+- **Stubborn retries and invented values are the strongest signs.** They are also rare: most failed runs show neither.
+- **A tool error alone says almost nothing.** The difference could be chance (p = 0.09). Agents usually recover.
+- 35% of runs without any mark failed too. A clean tape does not mean a right answer: breaking a shop's rules leaves no trace these checks can see.
+- These runs held no broken arguments, missing answers or hidden orders, so those checks are covered by unit tests only.
+
+[Full report](reports/benchmark.md)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Log] --> B[Steps: instructions, user, agent, call, answer]
+    B --> C[Compare each call with the ones before]
+    B --> D[Trace IDs, dates and amounts back to their first mention]
+    B --> E[Look for orders inside answers]
+    C --> F[Tape and list]
+    D --> F
+    E --> F
 ```
 
-CPU PyTorch packages can be installed first from https://download.pytorch.org/whl/cpu. Optional models use **local safetensors**, no remote model code. `common.py` documents model discovery locations and environment variables. The series manager shares an environment to avoid 36 duplicate environments; this repository also includes its own requirements for standalone use.
+- **The checks are rules, not a model**, so the same log always gives the same marks and reading 1,980 runs takes a second.
+- **Looking again after a change is not a repeat.** A call that changes something clears the list of earlier calls.
+- **An invented value cannot vouch for itself.** Only what the user, the instructions and the tools said counts as a source.
 
-Series installation:
+## Limits
 
-```powershell
-Set-Location "D:\AI-Projects\outputs\AI-40-SelfServe"
-.\.venv\Scripts\python.exe -B manager.py run --project 23
+- "Unknown origin" includes values the agent worked out correctly, such as turning "20 May" into 2024-05-20.
+- Which calls change something is judged by their name: `get_`, `list_`, `search_` and similar count as reading.
+- Costs leave out tool definitions and caching, and use the tokenizer of GPT-4o.
+
+## Run it
+
+Needs Node 22:
+
+```bash
+npm install
+npm run dev
 ```
 
-Setup profile: **core**. Additional prerequisites: none beyond profile dependencies. See the series START_HERE.md for complete setup. Never interpret missing models/tools or failed assertions as a successful experiment.
+Checks: `npm test`, `npm run bench` (downloads tau-bench), and `npm run build && npm run e2e`.
 
-## Evidence
+The site is static. To publish it on GitHub Pages, open Settings > Pages and set Source to GitHub Actions.
 
-`run.py` runs the actual implementation and its domain assertions. A passing run writes JSON with source SHA-256 fingerprints, dependency versions, actual measured results and scope; Markdown and escaped offline HTML are derived from that JSON. There is no prefilled success report. A failed run saves `private/last-error.txt` and blocks publication-kit generation. Passed checks establish local consistency, not independent scientific validation.
+## The earlier version
 
-## Experimental scope and data
-
-This source is a compact initial experiment. Its exact assumptions, fixture sizes, baseline and limitations are returned in the report's `scope` and result fields. Most data is authored synthetic numerical/text/image/audio fixtures under MIT. Do not describe generated fixtures as real customer data, independently labelled benchmarks or production traffic. Seeds and split logic are visible in source. Do not tune on evaluation outputs and then describe them as untouched test results.
-
-Encoder projects use a pretrained MiniLM base; cached/speculative decoding uses pretrained SmolLM2; speech uses pretrained Whisper. Those weights are **not bundled**, and their upstream licenses and model cards apply. Model setup records pinned revisions. No provider API is used.
-
-For speech, supply only permitted, nonconfidential audio. The optional local Windows speech-synthesis preparation creates **synthetic speech**, which must be labelled as such. Real audio/transcripts and any errors stay under private/. OCR uses a separately installed trusted Tesseract executable; no OCR is mocked if it is missing.
-
-## Presentation and limitations
-
-No guaranteed accuracy, speedup, privacy, security, legal clearance or production suitability. Keep poor results and error slices. Do not compare methods with different data access or invent client impact. Some experiment names reflect the research topic; only the paths implemented and measured here can be claimed. In particular, projection-head training is not transformer-backbone fine-tuning, an authored graph is not optimized hnswlib, synthesized tones are not real environmental recordings, and the image retrieval core is not a deployed network service.
-
-After inspecting a passing run, generate the external publication kit through the series manager. No tool commits, pushes, creates public repositories, posts to LinkedIn or changes Upwork automatically. The software does not contact external inference APIs or execute text as instructions.
-
-## License
-
-Repository code and authored fixtures: MIT, copyright 2026 Le Mai Vinh Hung. Third-party packages/models retain their own licenses. Do not commit model weights, private recordings, credentials or confidential datasets.
+[`python/`](python) holds the first experiment with replaying recorded tool results.
